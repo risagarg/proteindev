@@ -1,0 +1,80 @@
+{
+  "name": "proteindev",
+  "displayName": "ProteinDev",
+  "description": "Real-time feedback for protein engineering",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:fasta",
+    "onCommand:proteindev.scoreSequence",
+    "onCommand:proteindev.suggestMutations"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "proteindev.scoreSequence",
+        "title": "ProteinDev: Score Sequence"
+      },
+      {
+        "command": "proteindev.suggestMutations",
+        "title": "ProteinDev: Suggest Mutations"
+      },
+      {
+        "command": "proteindev.startServer",
+        "title": "ProteinDev: Start Backend Server"
+      },
+      {
+        "command": "proteindev.showStructure",
+        "title": "ProteinDev: Show Structure Viewer"
+      }
+    ],
+    "languages": [
+      {
+        "id": "fasta",
+        "extensions": [
+          ".fasta",
+          ".fa",
+          ".faa",
+          ".seq"
+        ],
+        "aliases": [
+          "FASTA",
+          "Protein Sequence"
+        ]
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "proteindev.scoreSequence",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "proteindev.suggestMutations",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
